@@ -1,0 +1,8 @@
+:root { color-scheme: light dark; font: 14px system-ui, sans-serif; }
+body { width: 300px; margin: 0; padding: 20px; }
+h1 { font-size: 20px; margin: 0 0 12px; }
+label { display: flex; align-items: start; gap: 8px; margin: 16px 0; line-height: 1.4; }
+input { margin-top: 3px; accent-color: #2169b1; }
+button { width: 100%; padding: 10px; border: 0; border-radius: 6px; background: #2169b1; color: white; font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #d49518; outline-offset: 3px; }
+.note, #lastRefresh { font-size: 12px; line-height: 1.5; opacity: .8; }

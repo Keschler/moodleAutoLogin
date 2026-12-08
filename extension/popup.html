@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ETH Moodle</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>ETH Moodle</h1>
+  <p id="status" role="status">Loading…</p>
+  <label><input type="checkbox" id="enabled"> Enable automatic login &amp; session refresh</label>
+  <label><input type="checkbox" id="keepAlive"> Refresh open Moodle sessions every 5 minutes</label>
+  <label><input type="checkbox" id="autoSubmit"> Submit ETH login when Firefox autofills it</label>
+  <label><input type="checkbox" id="startupLogin"> Reconnect when Firefox starts</label>
+  <label><input type="checkbox" id="showLogin"> Show the login tab if attention is needed</label>
+  <p id="lastRefresh"></p>
+  <button id="login" type="button">Open login &amp; resume</button>
+  <p class="note">Save your ETH login in Firefox and enable password autofill first. Login runs in a background tab where possible. Password unlock or MFA may need attention. Logging out pauses the extension.</p>
+  <p class="note">Badge: ! = sign in needed · ? = refresh failed</p>
+  <script src="popup.js"></script>
+</body>
+</html>

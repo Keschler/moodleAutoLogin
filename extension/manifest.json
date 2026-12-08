@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "ETH Moodle Stay Logged In",
+  "version": "1.1.0",
+  "description": "Reconnects ETH Moodle on Firefox startup using Firefox-autofilled ETH credentials and refreshes open sessions.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "eth-moodle-stay-logged-in@local.invalid",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["authenticationInfo"] }
+    }
+  },
+  "permissions": ["storage", "alarms", "cookies"],
+  "host_permissions": ["https://moodle-app2.let.ethz.ch/*", "https://access.ethz.ch/idpauthapp/*"],
+  "background": { "scripts": ["background.js"] },
+  "content_scripts": [{
+    "matches": ["https://moodle-app2.let.ethz.ch/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://access.ethz.ch/idpauthapp/*"],
+    "js": ["eth-login.js"],
+    "run_at": "document_idle"
+  }],
+  "action": {
+    "default_title": "ETH Moodle Stay Logged In",
+    "default_popup": "popup.html"
+  }
+}
